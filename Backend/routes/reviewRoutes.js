@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('../controllers/reviewController');
+const { validateReview } = require('../middleware/validate');
+router.post('/', validateReview, controller.addReview);
+router.get('/movie/:id', controller.getReviewsByMovie);
+router.get('/movie/:id/avg', controller.getAverageRating);
+router.put('/:id', validateReview, controller.updateReview);
+router.delete('/:id', controller.deleteReview);
+module.exports = router;

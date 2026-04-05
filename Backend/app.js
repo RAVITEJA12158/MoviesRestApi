@@ -1,0 +1,20 @@
+const express = require('express');
+const app = express();
+const cors = require('cors');
+const corsOptions = require('./config/corsOptions');
+const logger = require('./middleware/logger');
+const errorHandler = require('./middleware/errorHandler');
+const userRoutes = require('./routes/userRoutes');
+const movieRoutes = require('./routes/movieRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const port = process.env.PORT || 5000;
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use(logger);
+app.use('/users', userRoutes);
+app.use('/movies', movieRoutes);
+app.use('/reviews', reviewRoutes);
+app.use(errorHandler);
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
